@@ -44,7 +44,7 @@ pipeline {
         stage ("terraformInit") {
           
             steps {
-                dir ("terraform") {
+                dir ("Terraform") {
                     script {
 
                         echo "Provisioning Infrastructure for application"
