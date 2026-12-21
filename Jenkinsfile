@@ -87,6 +87,7 @@ pipeline {
 
                     instanceCommand = sh ''' 
                                             aws ssm send-command \
+                                            --region "${AWS_DEFAULT_REGION}"
                                             --target  ${instanceId} \
                                             ---document-name  AWS-RunShellScript \
                                             --parameters "commands = [
