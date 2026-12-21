@@ -1,0 +1,35 @@
+services:
+  task-manager-app:
+
+    image : task-manager:1.0
+    container_name: task-manager-app
+    ports: 
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition : service_healthy
+    environment :
+      DATABASE_URL: postgresql://taskuser:password99@postgres:5432/task-manager-app
+
+  postgres:
+    image : postgres:18
+    ports :
+      - "5432:5432"
+    environment :
+      POSTGRES_USER: taskuser 
+      POSTGRES_PASSWORD: password99
+      POSTGRES_DB: task-manager-app
+    volumes :
+      - manager_data:/var/lib/postgresql
+
+  webserver :
+    image : nginx:stable-alpine3.24-perl
+    container_name: nginx_server
+    depends_on : 
+      - task-manager-app
+    ports :
+      - "80:80"
+
+volumes :
+  manager_data :
+    driver : Local

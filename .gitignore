@@ -1,0 +1,7 @@
+/Terraform/terraform.tfstate
+/Terraform/terraform.tfstate.backup
+/Terraform/terraform.tfvars
+/Terraform/LICENSE.txt
+.env
+/app/.env
+/Terraform/.terraform
