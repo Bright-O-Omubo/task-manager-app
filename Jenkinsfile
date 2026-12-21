@@ -3,10 +3,11 @@ pipeline {
     environment {
         AWS_ACCESS_KEY_ID = credentials("access-key")
         AWS_SECRET_ACCESS_KEY = credentials("secret-key")
+        AWS_DEFAULT_REGION = "us-east-1"
         DOCKER_REPO = "brightdevops/task-manager"
         IMAGE_NAME = "task-manager:${BUILD_NUMBER}"
-        REGION = "us-east-1"
-    }
+        
+    } 
     stages {
 
         stage("imageBuild") {
@@ -47,6 +48,19 @@ pipeline {
                 dir ("Terraform") {
                     script {
 
+                        sh """
+                                set -e
+                                def PATH="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
+                                docker run --rm \
+                                -e AWS_ACCESS_KEY_ID \
+                                -e AWS_SECRET_ACCESS_KEY \
+                                -e AWS_DEFAULT_REGION \
+                                -v "${PATH}":/workspace \
+                                -w /workspace \
+                                hashicorp/terraform:1.10 \
+                                init -input=false
+                            """
+
                         echo "Provisioning Infrastructure for application"
                         sh "terraform init -input=false"
                         sh "terraform validate"
@@ -62,7 +76,7 @@ pipeline {
                 script {
 
                     instanceId = sh (
-                        script: "terraform -chdir=terraform output -raw instance_id",
+                        script: "terraform -chdir=Terraform output -raw instance_id",
                         returnStdout : true 
                     ).trim()
 
@@ -78,7 +92,7 @@ pipeline {
                                             --parameters "commands = [
                                                 \"echo '${command}' | base64 -d > /home/ubuntu/docker-compose.yml\",
                                                 \"chown -R ubuntu:ubuntu /home/ubuntu/docker-compose.yml\",
-                                                \"cd /home/ubuntu && docker compose up -d\"                 
+                                                \"cd /home/ubuntu && docker compose up -d\" "                
                                             ] 
                                             --comment "application deployment using docker compose" 
                                         '''  
