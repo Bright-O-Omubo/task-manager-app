@@ -61,7 +61,7 @@ pipeline {
                 script {
 
                     instanceId = sh (
-                        script: "terraform -chdir=terraform output -raw instance_id"
+                        script: "terraform -chdir=terraform output -raw instance_id",
                         returnStdout : true 
                     ).trim()
 
