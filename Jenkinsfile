@@ -48,7 +48,7 @@ pipeline {
                     script {
 
                         echo "Provisioning Infrastructure for application"
-                        sh "terraform init"
+                        sh "terraform init -input=false"
                         sh "terraform validate"
                         sh "terraform apply -auto-approve"
                  
