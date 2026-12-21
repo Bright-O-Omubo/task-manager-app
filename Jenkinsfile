@@ -50,7 +50,7 @@ pipeline {
 
                         sh """
                                 set -e
-                                def PATH="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
+                                PATH="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
                                 docker run --rm \
                                 -e AWS_ACCESS_KEY_ID \
                                 -e AWS_SECRET_ACCESS_KEY \
