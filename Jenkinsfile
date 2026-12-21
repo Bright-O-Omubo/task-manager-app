@@ -2,8 +2,9 @@ pipeline {
     agent any 
     environment {
         AWS_ACCESS_KEY_ID = credentials("access-key")
-        AWS_SECRET_ACCESS_KEY = credentials("secrets")
-        IMAGE_NAME = "task-manager-app:${BUILD_NUMBER}"
+        AWS_SECRET_ACCESS_KEY = credentials("secret-key")
+        DOCKER_REPO = "brightdevops/task-manager"
+        IMAGE_NAME = "task-manager:${BUILD_NUMBER}"
         REGION = "us-east-1"
     }
     stages {
@@ -24,16 +25,16 @@ pipeline {
                 script {
                     withCredentials ([
                         usernamePassword (
-                            credentialsId : 'docker-creds',
+                            credentialsId : 'dockerhub-creds',
                             usernameVariable : 'USR',
                             passwordVariable : 'PWD'
                         )
                     ]) {
                         sh """
                             echo pushing artifact to registry
-                            docker tag ${IMAGE_NAME}  bright-devops/${IMAGE_NAME}
+                            docker tag ${IMAGE_NAME}  ${DOCKER_REPO}:${BUILD_NUMBER}
                             echo ${PWD} | docker login -u ${USR} --password-stdin 
-                            docker push bright-devops/${IMAGE_NAME}
+                            docker push ${DOCKER_REPO}:${BUILD_NUMBER}
                         """
                     }
                 }
@@ -71,7 +72,7 @@ pipeline {
                     ).trim()
 
                     instanceCommand = sh ''' 
-                                            aws ssm send command \
+                                            aws ssm send-command \
                                             --target  ${instanceId} \
                                             ---document-name  AWS-RunShellScript \
                                             --parameters "commands = [

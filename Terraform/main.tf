@@ -141,7 +141,7 @@ resource "aws_lb_target_group" "alb-tg" {
 resource "aws_lb_target_group_attachment" "tg-atch" {
     target_group_arn = aws_lb_target_group.alb-tg.arn 
     target_id = aws_instance.server-app.id
-    port = 500
+    port = 5000
    
 }
 
