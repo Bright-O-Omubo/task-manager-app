@@ -65,6 +65,7 @@ pipeline {
                         sh "terraform init -input=false"
                         sh "terraform validate"
                         sh "terraform apply -auto-approve"
+                        sh "sleep 10"
                  
                     }
                 }
