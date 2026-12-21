@@ -3,6 +3,7 @@ pipeline {
     environment {
         AWS_ACCESS_KEY_ID = credentials("access-key")
         AWS_SECRET_ACCESS_KEY = credentials("secret-key")
+        DOCKER_REPO = "brightdevops/task-manager"
         IMAGE_NAME = "task-manager:${BUILD_NUMBER}"
         REGION = "us-east-1"
     }
@@ -31,9 +32,9 @@ pipeline {
                     ]) {
                         sh """
                             echo pushing artifact to registry
-                            docker tag ${IMAGE_NAME}  brigthdevops/task-manager:${BUILD_NUMBER}
+                            docker tag ${IMAGE_NAME}  ${DOCKER_REPO}:${BUILD_NUMBER}
                             echo ${PWD} | docker login -u ${USR} --password-stdin 
-                            docker push brigthdevops/task-manager:${BUILD_NUMBER}
+                            docker push ${DOCKER_REPO}:${BUILD_NUMBER}
                         """
                     }
                 }
