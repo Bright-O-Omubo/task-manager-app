@@ -53,13 +53,14 @@ pipeline {
                             set -e
                             TF_HOST_DIR="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
                             docker run --rm \
+                            --entrypoint /bin/sh \
                             -e AWS_ACCESS_KEY_ID \
                             -e AWS_SECRET_ACCESS_KEY \
                             -e AWS_DEFAULT_REGION \
                             -v "\${TF_HOST_DIR}:/workspace" \
                             -w /workspace \
                             hashicorp/terraform:1.10 \
-                            sh -c '
+                            -c '
 
                                 init -input=false
                                 validate
@@ -101,7 +102,7 @@ pipeline {
                             \"cd /home/ubuntu && docker compose up -d\" "   
 
                         ] 
-                        
+
                         --comment "application deployment using docker compose" 
                     '''  
                 }
