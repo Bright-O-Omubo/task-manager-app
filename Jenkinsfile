@@ -80,7 +80,7 @@ pipeline {
                 script {
 
                     instanceId = sh (
-                        script: """
+                        script : """
                         
                             docker run --rm \
                             --entrypoint /bin/sh
