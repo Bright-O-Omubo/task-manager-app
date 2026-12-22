@@ -48,24 +48,26 @@ pipeline {
                 dir ("Terraform") {
                     script {
 
-                        sh """
-                                set -e
-                                TF_HOST_DIR="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
-                                docker run --rm \
-                                -e AWS_ACCESS_KEY_ID \
-                                -e AWS_SECRET_ACCESS_KEY \
-                                -e AWS_DEFAULT_REGION \
-                                -v "\${TF_HOST_DIR}:/workspace" \
-                                -w /workspace \
-                                hashicorp/terraform:1.10 \
-                                init -input=false
-                            """
-
                         echo "Provisioning Infrastructure for application"
-                        sh "terraform init -input=false"
-                        sh "terraform validate"
-                        sh "terraform apply -auto-approve"
-                        sh "sleep 10"
+                        sh """
+                            set -e
+                            TF_HOST_DIR="/var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform"
+                            docker run --rm \
+                            -e AWS_ACCESS_KEY_ID \
+                            -e AWS_SECRET_ACCESS_KEY \
+                            -e AWS_DEFAULT_REGION \
+                            -v "\${TF_HOST_DIR}:/workspace" \
+                            -w /workspace \
+                            hashicorp/terraform:1.10 \
+                            sh -c '
+
+                                init -input=false
+                                validate
+                                apply input=false --auto-aprove
+                                sleep 30
+
+                            '
+                        """
                  
                     }
                 }
@@ -87,17 +89,21 @@ pipeline {
                     ).trim()
 
                     instanceCommand = sh ''' 
-                                            aws ssm send-command \
-                                            --region "${AWS_DEFAULT_REGION}"
-                                            --target  ${instanceId} \
-                                            ---document-name  AWS-RunShellScript \
-                                            --parameters "commands = [
-                                                \"echo '${command}' | base64 -d > /home/ubuntu/docker-compose.yml\",
-                                                \"chown -R ubuntu:ubuntu /home/ubuntu/docker-compose.yml\",
-                                                \"cd /home/ubuntu && docker compose up -d\" "                
-                                            ] 
-                                            --comment "application deployment using docker compose" 
-                                        '''  
+
+                        aws ssm send-command \
+                        --region "${AWS_DEFAULT_REGION}"
+                        --instance-ids ${instanceId} \
+                        ---document-name  AWS-RunShellScript \
+                        --parameters "commands = [
+
+                            \"echo '${command}' | base64 -d > /home/ubuntu/docker-compose.yml\",
+                            \"chown -R ubuntu:ubuntu /home/ubuntu/docker-compose.yml\",
+                            \"cd /home/ubuntu && docker compose up -d\" "   
+
+                        ] 
+                        
+                        --comment "application deployment using docker compose" 
+                    '''  
                 }
             } 
         }
