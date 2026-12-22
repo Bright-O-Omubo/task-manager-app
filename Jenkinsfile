@@ -62,10 +62,10 @@ pipeline {
                             hashicorp/terraform:1.10 \
                             -c '
 
-                                init -input=false
-                                validate
-                                apply input=false --auto-aprove
-                                sleep 30
+                                terraform init -input=false
+                                terraform validate
+                                terraform apply input=false --auto-aprove
+                                terraform sleep 30
 
                             '
                         """
