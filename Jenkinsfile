@@ -92,7 +92,7 @@ pipeline {
                             hashicorp/terraform:1.10 \
                             -c 'terraform -chdir=Terraform output -raw instance_id'
                          
-                        """
+                        """,
                         returnStdout : true 
                     ).trim()
 
