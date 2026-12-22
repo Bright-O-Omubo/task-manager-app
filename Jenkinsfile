@@ -64,7 +64,7 @@ pipeline {
 
                                 terraform init -input=false
                                 terraform validate
-                                terraform apply input=false --auto-aprove
+                                terraform apply -input=false --auto-approve
 
                             '
                         """
