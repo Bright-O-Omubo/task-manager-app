@@ -78,7 +78,7 @@ pipeline {
             steps {
                 script {
                     
-                    instanceId = sh (
+                    def instanceId = sh (
                         script : """
                         
                             docker run --rm \
@@ -95,27 +95,38 @@ pipeline {
                         returnStdout : true 
                     ).trim()
 
-                    command = sh (
+                    def compose = sh (
                         script : "base64 -w0 docker-compose.yml",
                         returnStdout : true
                     ).trim()
 
-                    instanceCommand = sh ''' 
-
-                        aws ssm send-command \
+                    def command = sh ''' 
+                        docker run --rm \
+                        amazon/aws-cli:latest
+                        ssm send-command \
                         --region "${AWS_DEFAULT_REGION}"
                         --instance-ids ${instanceId} \
                         ---document-name  AWS-RunShellScript \
                         --parameters "commands = [
 
-                            \"echo '${command}' | base64 -d > /home/ubuntu/docker-compose.yml\",
+                            \"echo '${compose}' | base64 -d > /home/ubuntu/docker-compose.yml\",
                             \"chown -R ubuntu:ubuntu /home/ubuntu/docker-compose.yml\",
                             \"cd /home/ubuntu && docker compose up -d\" "   
 
-                        ] 
+                        ] \
 
                         --comment "application deployment using docker compose" 
-                    '''  
+                    ''' 
+                    
+                    sh "
+                        docker run --rm \
+                        amazon/aws-cli:latest \
+                        ssm get-command-invocation \
+                        --region "${AWS_DEFAULT_REGION}"
+                        --instance-ids "${instanceId}"
+                        --command-id "${command}"
+                    
+                    "
                 }
             } 
         }
