@@ -109,8 +109,8 @@ pipeline {
                         ---document-name  AWS-RunShellScript \
                         --parameters "commands = [
 
-                            \"echo '${compose}' | base64 -d > /home/ubuntu/docker-compose.yml\",
-                            \"chown -R ubuntu:ubuntu /home/ubuntu/docker-compose.yml\",
+                            \"echo '${compose}' | base64 -d > /home/ssm-user/docker-compose.yml\",
+                            \"chown -R ssm-user:ssm-user /home/ssm-user/docker-compose.yml\",
                             \"cd /home/ubuntu && docker compose up -d\" "   
 
                         ] \
@@ -123,6 +123,7 @@ pipeline {
                         amazon/aws-cli:latest \
                         ssm get-command-invocation \
                         --region "${AWS_DEFAULT_REGION}" \
+                        --document-name AWS-RunShellScript
                         --instance-ids "${instanceId}" \
                         --command-id "${command}" 
                     
