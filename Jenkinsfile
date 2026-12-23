@@ -82,12 +82,12 @@ pipeline {
                         script : """
                         
                             docker run --rm \
-                            --entrypoint /bin/sh
+                            --entrypoint /bin/sh \
                             -e AWS_ACCESS_KEY_ID \
                             -e AWS_SECRET_ACCESS_KEY \
                             -e AWS_DEFAULT_REGION \
                             -v /var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform:/workspace \
-                            -w /workspace
+                            -w /workspace \
                             hashicorp/terraform:1.10 \
                             -c 'terraform -chdir=Terraform output -raw instance_id'
                          
