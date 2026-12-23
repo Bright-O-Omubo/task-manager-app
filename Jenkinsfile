@@ -122,9 +122,9 @@ pipeline {
                         docker run --rm \
                         amazon/aws-cli:latest \
                         ssm get-command-invocation \
-                        --region "${AWS_DEFAULT_REGION}"
-                        --instance-ids "${instanceId}"
-                        --command-id "${command}"
+                        --region "${AWS_DEFAULT_REGION}" \
+                        --instance-ids "${instanceId}" \
+                        --command-id "${command}" 
                     
                     "
                 }
