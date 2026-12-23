@@ -1,7 +1,7 @@
 services:
   task-manager-app:
 
-    image : task-manager:1.0
+    image : ${DOCKER_REPO}:{BUILD_NUMBER}
     container_name: task-manager-app
     ports: 
       - "5000:5000"

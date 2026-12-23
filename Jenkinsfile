@@ -107,6 +107,8 @@ pipeline {
                         --region "${AWS_DEFAULT_REGION}" \
                         --instance-ids ${instanceId} \
                         ---document-name  AWS-RunShellScript \
+                        -v /var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform:/workspace
+                        -w /workspace
                         --parameters "commands = [
 
                             \"echo '${compose}' | base64 -d > /home/ssm-user/docker-compose.yml\",
