@@ -104,7 +104,7 @@ pipeline {
                         docker run --rm \
                         amazon/aws-cli:latest \
                         ssm send-command \
-                        --region "${AWS_DEFAULT_REGION}"
+                        --region "${AWS_DEFAULT_REGION}" \
                         --instance-ids ${instanceId} \
                         ---document-name  AWS-RunShellScript \
                         --parameters "commands = [
