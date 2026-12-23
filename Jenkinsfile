@@ -77,7 +77,7 @@ pipeline {
 
             steps {
                 script {
-
+                    
                     instanceId = sh (
                         script : """
                         
@@ -89,7 +89,7 @@ pipeline {
                             -v /var/lib/docker/volumes/jenkins_home/_data/workspace/task-manager_main/Terraform:/workspace \
                             -w /workspace \
                             hashicorp/terraform:1.10 \
-                            -c 'terraform -chdir=Terraform output -raw instance_id'
+                            -c 'terraform output -raw instance_id'
                          
                         """,
                         returnStdout : true 
