@@ -118,7 +118,7 @@ pipeline {
                         --comment "application deployment using docker compose" 
                     ''' 
                     
-                    sh "
+                    sh """
                         docker run --rm \
                         amazon/aws-cli:latest \
                         ssm get-command-invocation \
@@ -126,7 +126,7 @@ pipeline {
                         --instance-ids "${instanceId}" \
                         --command-id "${command}" 
                     
-                    "
+                    """
                 }
             } 
         }
