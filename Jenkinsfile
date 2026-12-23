@@ -102,7 +102,7 @@ pipeline {
 
                     def command = sh ''' 
                         docker run --rm \
-                        amazon/aws-cli:latest
+                        amazon/aws-cli:latest \
                         ssm send-command \
                         --region "${AWS_DEFAULT_REGION}"
                         --instance-ids ${instanceId} \
